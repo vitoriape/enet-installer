@@ -66,7 +66,8 @@ other Windows Installer sessions or store login credentials.
 | `CR13SP29MSI32_0-10010309.MSI` | SAP Crystal Reports 32-bit runtime, when not already installed |
 
 Obtain compatible media from the vendors or your E.net supplier. Installation
-validates Authenticode signatures and expected publisher names. Do not modify the
+validates Authenticode signatures and expected publisher names (Microsoft, SAP,
+and pdfforge or Avanquest Software SAS for PDFCreator). Do not modify the
 script to bypass signature failures; obtain a current approved signed installer.
 
 Official E.net client: <https://www.easecontroller.com/main/01_enet_ModControllerDK/00_System_sdll_File/Enet.application>

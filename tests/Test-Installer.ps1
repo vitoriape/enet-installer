@@ -16,6 +16,8 @@ try {
     $script:Signature=[pscustomobject]@{Status='Valid';SignerCertificate=[pscustomobject]@{Subject='CN=Microsoft Corporation'}}
     Assert-Installer $temporary.FullName 'Microsoft Corporation'
     $rejected=$false;try {Assert-Installer $temporary.FullName 'SAP'} catch {$rejected=$true};Assert $rejected 'Wrong publisher accepted.'
+    $script:Signature.SignerCertificate.Subject='CN=Avanquest Software SAS'
+    Assert-Installer $temporary.FullName 'pdfforge|Avanquest Software SAS'
     $script:Signature.Status='NotSigned'
     $rejected=$false;try {Assert-Installer $temporary.FullName 'Microsoft'} catch {$rejected=$true};Assert $rejected 'Unsigned installer accepted.'
     foreach ($code in @(0,3010)) { $script:ExitCode=$code;Assert ((Install-Process 'mock.exe' '/test') -eq $code) 'Valid exit code rejected.' }

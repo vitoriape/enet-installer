@@ -64,7 +64,7 @@ try {
         $results.PdfExit=0
         $results.PdfAlreadyInstalled=$true
     } else {
-        Assert-Installer (Join-Path $source 'PDFCreator-6_3_1-Setup.exe') 'pdfforge'
+        Assert-Installer (Join-Path $source 'PDFCreator-6_3_1-Setup.exe') 'pdfforge|Avanquest Software SAS'
         $results.PdfExit=Install-Process (Join-Path $source 'PDFCreator-6_3_1-Setup.exe') ('/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /COMPONENTS="none" /LogFile="'+$logRoot+'\pdfcreator.log"')
     }
     Save-Report
