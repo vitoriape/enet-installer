@@ -1,0 +1,13 @@
+installers/
+private/
+logs/
+artifacts/
+*.exe
+*.msi
+*.MSI
+*.zip
+*.application
+*.pdf
+*.log
+*.env
+*credential*
