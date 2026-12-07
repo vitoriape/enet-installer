@@ -1,6 +1,6 @@
 # Enet Installer
 
-![Windows](https://img.shields.io/badge/platform-Windows-0078D4) ![Version](https://img.shields.io/badge/version-1.1.1-475569)
+![Windows](https://img.shields.io/badge/platform-Windows-0078D4) ![Version](https://img.shields.io/badge/version-1.2.0-475569)
 
 <details>
 <summary><strong>Index</strong></summary>
@@ -11,18 +11,19 @@
 - [Windows Protection](#windows-protection)
 - [Logs](#logs)
 - [Build](#build)
+- [Project Structure](#project-structure)
 
 </details>
 
 ## About
 
-One executable installs the Enet prerequisites, then opens the official Enet ClickOnce application in the original user's session. Only prerequisite setup requests administrator privileges. Vendor media is supplied separately and is not redistributed in this public repository.
+A Portuguese/English setup wizard installs the Enet prerequisites, then opens the official Enet ClickOnce application in the original user's session. Only prerequisite setup requests administrator privileges. Vendor media is supplied separately and is not redistributed in this public repository.
 
 ## Install
 
 1. Download `Enet-Installer.exe` from [Releases](https://github.com/vitoriape/enet-installer/releases/latest).
 2. Put the vendor files in an `installers` folder beside the executable, or select their folder with **Browse**.
-3. Click **Install and open Enet** and approve Windows' administrator prompt.
+3. Choose the setup language, click **Next**, select the installation folder and click **Install** and approve Windows' administrator prompt.
 4. Complete the Enet ClickOnce confirmation. If a prerequisite requires a restart, restart Windows and run the installer again.
 
 Existing compatible prerequisites are detected and verified. Failures stop installation and show the report location. A successful launch request does not confirm the ClickOnce installation or an Enet login.
@@ -62,7 +63,22 @@ The executable is currently unsigned. Verify the release SHA-256 checksum; Windo
 From Windows PowerShell 5.1:
 
 ```powershell
-.\Build.ps1
+.\scripts\Build.ps1
 ```
 
-Uses the C# compiler supplied with .NET Framework and creates `artifacts/Enet-Installer.exe` and `artifacts/SHA256SUMS`. No separate test installer is produced. Vendor binaries, local test results and credentials are excluded from Git.
+Uses the C# compiler supplied with .NET Framework and creates `Enet-Installer.exe` and `Enet-Installer.exe.sha256` directly in the project root. No separate test installer is produced. Vendor binaries, local test results and credentials are excluded from Git.
+
+## Project Structure
+
+```text
+enet-installer/
+├── Enet-Installer.exe           # Generated executable; also available in Releases
+├── Enet-Installer.exe.sha256    # Generated download checksum, not a credential
+├── src/                        # Wizard, embedded installation worker and manifest
+├── scripts/Build.ps1            # Rebuild the executable
+├── installers/                 # Local vendor media, excluded from Git
+├── README.md
+└── CHANGELOG.md
+```
+
+Source files are versioned in Git; compiled executables and checksums are distributed through Releases. The executable includes its PowerShell worker, so users do not run a separate script.

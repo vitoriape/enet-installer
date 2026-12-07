@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0] - 2026-12-07
+
+- Portuguese/English setup wizard with welcome, options, progress and completion pages.
+- Graphic sidebar, consistent spacing and Back/Next/Install/Finish navigation.
+- Source and installation worker under src; build script under scripts.
+- Executable and checksum generated directly in the project root.
+- Cleaned generated build outputs from the project directory.
+
+
 ## [1.1.1] - 2026-12-07
 
 - Corrects the ClickOnce activation URI passed to dfshim; URLs must not include literal quotation marks.

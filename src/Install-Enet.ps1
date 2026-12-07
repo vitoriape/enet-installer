@@ -7,7 +7,7 @@ if(!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
 $null=New-Item -ItemType Directory -Path $LogDirectory -Force
 $lock=New-Object Threading.Mutex($false,'Global\EnetInstaller')
 if(!$lock.WaitOne(0)){throw 'Another Enet installation is running.'}
-$report=[ordered]@{Version='1.1.1';Status='Installing';Stage='Preflight';Started=(Get-Date).ToString('o');RebootRequired=$false}
+$report=[ordered]@{Version='1.2.0';Status='Installing';Stage='Preflight';Started=(Get-Date).ToString('o');RebootRequired=$false}
 function Save-Report { $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $LogDirectory 'status.json') -Encoding UTF8 }
 function Stage($name){$report.Stage=$name;Save-Report}
 function Assert-Media($name,$publisher){
