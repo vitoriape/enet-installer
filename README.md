@@ -1,83 +1,68 @@
-# enet-installer
+# Enet Installer
 
-![Platform](https://img.shields.io/badge/platform-Windows-0078D4) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Version](https://img.shields.io/badge/version-1.0.0-475569)
+![Windows](https://img.shields.io/badge/platform-Windows-0078D4) ![Version](https://img.shields.io/badge/version-1.1.0-475569)
 
 <details>
 <summary><strong>Index</strong></summary>
 
 - [About](#about)
 - [Install](#install)
-- [Installer Files](#installer-files)
-- [Results](#results)
+- [Installation Files](#installation-files)
+- [Windows Protection](#windows-protection)
+- [Logs](#logs)
+- [Build](#build)
 
 </details>
 
 ## About
 
-Standalone PowerShell installer for E.net prerequisites and its official ClickOnce
-client. Supports ordinary Windows machines without a virtualization dependency.
-Vendor installers are supplied separately; no proprietary binaries, accounts,
-passwords or organization-specific settings are distributed in this repository.
+One executable installs the Enet prerequisites, then opens the official Enet ClickOnce application in the original user's session. Only prerequisite setup requests administrator privileges. Vendor media is supplied separately and is not redistributed in this public repository.
 
 ## Install
 
-<details>
-<summary><strong>Installation steps</strong></summary>
+1. Download `Enet-Installer.exe` from [Releases](https://github.com/vitoriape/enet-installer/releases/latest).
+2. Put the vendor files in an `installers` folder beside the executable, or select their folder with **Browse**.
+3. Click **Install and open Enet** and approve Windows' administrator prompt.
+4. Complete the Enet ClickOnce confirmation. If a prerequisite requires a restart, restart Windows and run the installer again.
 
-Download the script, obtain the approved vendor installers, and place them in an
-`installers` folder beside it. From Windows PowerShell 5.1:
+Existing compatible prerequisites are detected and verified. Failures stop installation and show the report location. A successful launch request does not confirm the ClickOnce installation or an Enet login.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Enet.ps1
-```
-
-The prerequisite step requests administrator access. Read `status.json`; restart
-Windows if required. Then open a normal, non-elevated PowerShell terminal under
-the user who will use E.net and run:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Enet.ps1 -ClientOnly
-```
-
-This opens the official E.net ClickOnce link. Confirm the vendor prompts and
-complete the client installation. Opening the link is not proof of installation.
-
-Custom locations:
-
-```powershell
-.\Install-Enet.ps1 -SourceDirectory 'D:\Installers\Enet' -LogDirectory 'C:\EnetLogs'
-```
-
-The script does not disable SmartScreen/Defender, change unrelated services, kill
-other Windows Installer sessions or store login credentials.
-
-</details>
-
-## Installer Files
+## Installation Files
 
 <details>
-<summary><strong>Required vendor media</strong></summary>
+<summary><strong>Required vendor files</strong></summary>
 
-| File | Purpose |
+| File | Component |
 | --- | --- |
-| `NDP472-KB4054530-x86-x64-AllOS-ENU.exe` | .NET Framework 4.7.2, only when an older release is present |
-| `I_2_526.zip` | Barcode font archive containing `I_2_526.TTF` |
-| `PDFCreator-6_3_1-Setup.exe` | PDFCreator, when not already installed |
-| `CR13SP29MSI32_0-10010309.MSI` | SAP Crystal Reports 32-bit runtime, when not already installed |
+| `CR13SP29MSI32_0-10010309.MSI` | SAP Crystal Reports 13 SP29, 32-bit runtime |
+| `I_2_526.zip` or `I_2_526.TTF` | Barcode font, registered system-wide |
+| `NDP472-KB4054530-x86-x64-AllOS-ENU.exe` | .NET Framework 4.7.2; skipped on newer compatible versions |
+| `PDFCreator-6_3_1-Setup.exe` | PDFCreator and PDF printer |
 
-Obtain compatible media from the vendors or your E.net supplier. Installation
-validates Authenticode signatures and expected publisher names (Microsoft, SAP,
-and pdfforge or Avanquest Software SAS for PDFCreator). Do not modify the
-script to bypass signature failures; obtain a current approved signed installer.
+Microsoft, SAP and PDFCreator installer signatures and publishers are checked before changing the system. The font archive is read directly without extracting arbitrary archive paths. Obtain approved files from your Enet supplier.
 
-Official E.net client: <https://www.easecontroller.com/main/01_enet_ModControllerDK/00_System_sdll_File/Enet.application>
+The client opens from the [official Enet deployment](https://www.easecontroller.com/main/01_enet_ModControllerDK/00_System_sdll_File/Enet.application); no local copy of the manifest is required.
 
 </details>
 
-## Results
+## Windows Protection
 
-The default log directory is `%ProgramData%\EnetInstaller`, containing
-`install.log`, `status.json` and vendor installation logs. Existing compatible
-prerequisites are skipped. A failure stops the installation and records its stage.
-Review pending reboot status before opening the client. Test with approved media
-on a disposable Windows installation before deploying widely.
+**Disable Explorer and Edge SmartScreen** is optional and off by default. It reduces reputation/download protection machine-wide, persists after installation, and can be overridden by organizational policy. Previous values are recorded in `status.json`. Antivirus and firewall settings are unchanged.
+
+Smart App Control is a different feature. The link in the installer opens Windows Security; if it blocks an approved application, review its setting there. The installer does not use undocumented registry changes to force Smart App Control off. Depending on the Windows version, turning it off can require a reset or reinstall to enable it again. See [Microsoft's Smart App Control documentation](https://support.microsoft.com/en-gb/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions).
+
+The executable is currently unsigned. Verify the release SHA-256 checksum; Windows may display an unknown-publisher prompt. A signed vendor prerequisite does not sign this installer.
+
+## Logs
+
+`%ProgramData%\EnetInstaller` contains `install.log`, `status.json`, `crystal.log` and `pdfcreator.log`. The report records detected versions, the registered font, PDF printer, failure stage and restart requirements. The installer never restarts Windows automatically.
+
+## Build
+
+From Windows PowerShell 5.1:
+
+```powershell
+.\Build.ps1
+```
+
+Uses the C# compiler supplied with .NET Framework and creates `artifacts/Enet-Installer.exe` and `artifacts/SHA256SUMS`. No separate test installer is produced. Vendor binaries, local test results and credentials are excluded from Git.
