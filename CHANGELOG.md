@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.1] - 2026-12-07
+
+- Corrects the ClickOnce activation URI passed to dfshim; URLs must not include literal quotation marks.
+
+
 ## [1.1.0] - 2026-12-07
 
 - Single executable UI with administrator-only prerequisite worker and original-user ClickOnce launch.

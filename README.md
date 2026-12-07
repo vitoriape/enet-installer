@@ -1,6 +1,6 @@
 # Enet Installer
 
-![Windows](https://img.shields.io/badge/platform-Windows-0078D4) ![Version](https://img.shields.io/badge/version-1.1.0-475569)
+![Windows](https://img.shields.io/badge/platform-Windows-0078D4) ![Version](https://img.shields.io/badge/version-1.1.1-475569)
 
 <details>
 <summary><strong>Index</strong></summary>

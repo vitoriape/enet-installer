@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Enet Installer")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
 class Launcher : Form {
  const string Client="https://www.easecontroller.com/main/01_enet_ModControllerDK/00_System_sdll_File/Enet.application";
  TextBox folder=new TextBox(); CheckBox smart=new CheckBox(); Button install=new Button(); Label status=new Label();
@@ -40,7 +40,7 @@ class Launcher : Form {
    int code=await Task.Run(()=>{using(var p=Process.Start(info)){p.WaitForExit();return p.ExitCode;}});
    if(code==3010){status.Text="Restart required";MessageBox.Show("Prerequisites installed. Restart Windows, then run this installer again to open Enet.","Enet Installer");return;}
    if(code!=0){status.Text="Installation failed";string report=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),"EnetInstaller","status.json");string detail="Installation failed.";try{var data=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(File.ReadAllText(report));if(data.ContainsKey("Error"))detail=Convert.ToString(data["Error"]);}catch{}MessageBox.Show(detail+"\n\nReport: "+report,"Enet Installer",MessageBoxButtons.OK,MessageBoxIcon.Error);return;}
-   Process.Start(new ProcessStartInfo("rundll32.exe","dfshim.dll,ShOpenVerbApplication "+Q(Client)){UseShellExecute=true});
+   Process.Start(new ProcessStartInfo("rundll32.exe","dfshim.dll,ShOpenVerbApplication "+Client){UseShellExecute=true});
    status.Text="Prerequisites installed. Enet launch requested.";MessageBox.Show("Prerequisites installed. Complete the Enet ClickOnce confirmation if prompted.","Enet Installer");
   }catch(Exception e){status.Text="Installation not completed";MessageBox.Show(e.Message,"Enet Installer",MessageBoxButtons.OK,MessageBoxIcon.Error);}
   finally{install.Enabled=true;folder.Enabled=true;smart.Enabled=true;}
