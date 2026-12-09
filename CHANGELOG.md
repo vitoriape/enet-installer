@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep essential README sections visible; collapse only longer workflow, troubleshooting and development references.
+
 ## [1.2.1] - 2026-12-09
 
 - Include the root executable and matching SHA-256 checksum in Git for runnable fresh checkouts.

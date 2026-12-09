@@ -2,8 +2,7 @@
 
 ![Project](https://img.shields.io/badge/project-enet--installer-164780?style=flat-square) ![Windows](https://img.shields.io/badge/platform-Windows-475569?style=flat-square) ![Version](https://img.shields.io/badge/version-1.2.1-164780?style=flat-square) ![Runtime](https://img.shields.io/badge/runtime-.NET_Framework-475569?style=flat-square)
 
-<details>
-<summary><strong>Index</strong></summary>
+## Index
 
 - [About](#about)
 - [Quick Start](#quick-start)
@@ -19,7 +18,6 @@
 - [Distribution](#distribution)
 - [Official References](#official-references)
 
-</details>
 
 ## About
 
@@ -28,9 +26,6 @@ Enet Installer prepares a Windows computer for the Enet client through a Portugu
 The prerequisite worker requests administrator access. The wizard stays in the user session so Enet is installed for the person who will use it. Vendor binaries, Enet accounts and organization-specific configuration are supplied separately.
 
 ## Quick Start
-
-<details open>
-<summary><strong>Run the executable</strong></summary>
 
 1. Open **[Enet-Installer.exe](Enet-Installer.exe)** from the repository root, or download it from [Releases](https://github.com/vitoriape/enet-installer/releases/latest).
 2. Place the approved vendor files in `installers/` beside it, or select their folder in the wizard.
@@ -41,12 +36,8 @@ The prerequisite worker requests administrator access. The wizard stays in the u
 
 No separate PowerShell command, build step or test installer is required for normal use. GitHub's file page downloads the executable; launch the downloaded file from Windows.
 
-</details>
 
 ## Requirements
-
-<details>
-<summary><strong>System, privileges and connectivity</strong></summary>
 
 | Requirement | Purpose |
 | --- | --- |
@@ -59,12 +50,8 @@ No separate PowerShell command, build step or test installer is required for nor
 
 Proxy, firewall and certificate policies must permit the vendor deployment. The installer does not configure Enet credentials or sign in to the application.
 
-</details>
 
 ## Installation Files
-
-<details>
-<summary><strong>Required vendor media</strong></summary>
 
 | File | Component | Handling |
 | --- | --- | --- |
@@ -79,7 +66,6 @@ Microsoft, SAP and PDFCreator installer signatures and expected publishers are c
 
 `Enet.application` is opened from the official deployment URL. A local copy of that manifest is not required.
 
-</details>
 
 ## Setup Workflow
 
@@ -111,9 +97,6 @@ The installer does not restart Windows automatically. Closing the wizard is prev
 
 ## Component Detection
 
-<details>
-<summary><strong>Existing installations and repeat runs</strong></summary>
-
 | Component | Detection |
 | --- | --- |
 | .NET Framework | Registry release value at least `461808`, the minimum supported 4.7.2 baseline |
@@ -125,12 +108,8 @@ Compatible installed runtimes are reused. Existing installations are not removed
 
 Installer exit codes `0`, `1641` and `3010` are recognized; restart codes are recorded. Other vendor exit codes stop the worker and are included in the failure report.
 
-</details>
 
 ## Windows Protection
-
-<details>
-<summary><strong>SmartScreen, Smart App Control and executable signatures</strong></summary>
 
 **Disable Explorer and Edge SmartScreen** is optional and off by default. Selecting it reduces download/reputation protection machine-wide and persists after installation. Previous values are recorded in `status.json`; organizational policy can override local settings. Antivirus and firewall settings are unchanged.
 
@@ -146,12 +125,8 @@ $actual = (Get-FileHash .\Enet-Installer.exe -Algorithm SHA256).Hash
 if ($actual -ine $expected) { throw 'Executable checksum mismatch' }
 ```
 
-</details>
 
 ## Logs and Results
-
-<details>
-<summary><strong>Report location and status fields</strong></summary>
 
 Logs are written outside the repository to `%ProgramData%\EnetInstaller`.
 
@@ -172,7 +147,6 @@ Get-Content "$env:ProgramData\EnetInstaller\status.json" -Raw | ConvertFrom-Json
 
 A **Prerequisites installed** result covers the worker. ClickOnce and Enet have their own installation/runtime diagnostics. Vendor logs appear only when the corresponding vendor installer actually executes.
 
-</details>
 
 ## Troubleshooting
 
@@ -226,9 +200,6 @@ The build only compiles the executable; it does not run setup or change system c
 
 ## Project Structure
 
-<details>
-<summary><strong>Files and responsibilities</strong></summary>
-
 ```text
 enet-installer/
 ├── Enet-Installer.exe           # Runnable setup wizard, included in Git
@@ -248,12 +219,8 @@ enet-installer/
 
 Vendor media, runtime logs, credentials and local build diagnostics are not part of the repository. Runtime reports belong under ProgramData. There is no separate test installer.
 
-</details>
 
 ## Distribution
-
-<details>
-<summary><strong>Git checkout and release downloads</strong></summary>
 
 The root executable and checksum are versioned alongside the source so a fresh checkout contains a runnable installer. Rebuilding replaces these files; include both in the same commit whenever the implementation changes.
 
@@ -261,19 +228,14 @@ The root executable and checksum are versioned alongside the source so a fresh c
 
 Only this project's executable is distributed. SAP, Microsoft, PDFCreator and Enet media remain vendor-supplied components subject to their own terms.
 
-</details>
 
 ## Official References
-
-<details>
-<summary><strong>Vendor and platform documentation</strong></summary>
 
 - [Ease Controller](https://www.easecontroller.com/) — vendor website.
 - [Enet ClickOnce deployment](https://www.easecontroller.com/main/01_enet_ModControllerDK/00_System_sdll_File/Enet.application) — client installation and activation.
 - [PDFCreator setup parameters](https://docs.pdfforge.org/pdfcreator/en/pdfcreator/installing-pdfcreator/setup-command-line-parameters/) — vendor setup options.
 - [Microsoft ClickOnce security](https://learn.microsoft.com/en-us/visualstudio/deployment/securing-clickonce-applications) — deployment security model.
 
-</details>
 
 ---
 
