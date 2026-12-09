@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Enet Installer")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
 public class Launcher : Form {
  const string Client="https://www.easecontroller.com/main/01_enet_ModControllerDK/00_System_sdll_File/Enet.application";
  TextBox folder=new TextBox(); CheckBox smart=new CheckBox(); Button install=new Button(); Label status=new Label();

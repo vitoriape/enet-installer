@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1] - 2026-12-09
+
+- Include the root executable and matching SHA-256 checksum in Git for runnable fresh checkouts.
+- Expand documentation with collapsible installation, detection, security, diagnostics, development and distribution guides.
+- Add the documentation symbol and consistent project badges.
+
+
 ## [1.2.0] - 2026-12-07
 
 - Portuguese/English setup wizard with welcome, options, progress and completion pages.

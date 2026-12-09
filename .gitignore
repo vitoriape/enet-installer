@@ -12,3 +12,7 @@ artifacts/
 *.env
 *credential*
 *.sha256
+
+# Keep the runnable project entry point and its matching checksum in fresh checkouts.
+!/Enet-Installer.exe
+!/Enet-Installer.exe.sha256
