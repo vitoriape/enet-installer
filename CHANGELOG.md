@@ -1,4 +1,4 @@
-# Changelog
+# Changelog <img src="assets/project-icon.svg" width="48" height="48" align="right" alt="E.net Installer"/>
 
 ## Unreleased
 

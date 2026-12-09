@@ -1,8 +1,9 @@
-# Enet Installer <img src="https://raw.githubusercontent.com/vitoriape/enet-installer/main/assets/enet-symbol.svg" width="48" height="48" align="right" alt="Enet Installer"/>
+# E.net Installer <img src="assets/project-icon.svg" width="48" height="48" align="right" alt="E.net Installer"/>
 
 ![Project](https://img.shields.io/badge/project-enet--installer-164780?style=flat-square) ![Windows](https://img.shields.io/badge/platform-Windows-475569?style=flat-square) ![Version](https://img.shields.io/badge/version-1.2.1-164780?style=flat-square) ![Runtime](https://img.shields.io/badge/runtime-.NET_Framework-475569?style=flat-square)
 
-## Index
+<details>
+<summary><strong>☰ Index</strong></summary>
 
 - [About](#about)
 - [Quick Start](#quick-start)
@@ -18,6 +19,7 @@
 - [Distribution](#distribution)
 - [Official References](#official-references)
 
+</details>
 
 ## About
 
@@ -69,8 +71,6 @@ Microsoft, SAP and PDFCreator installer signatures and expected publishers are c
 
 ## Setup Workflow
 
-<details>
-<summary><strong>Wizard pages and execution order</strong></summary>
 
 | Page | Action |
 | --- | --- |
@@ -93,7 +93,6 @@ After successful prerequisite setup, the non-elevated wizard requests Enet activ
 
 The installer does not restart Windows automatically. Closing the wizard is prevented while the prerequisite worker is running.
 
-</details>
 
 ## Component Detection
 
@@ -150,8 +149,6 @@ A **Prerequisites installed** result covers the worker. ClickOnce and Enet have 
 
 ## Troubleshooting
 
-<details>
-<summary><strong>Common problems and next steps</strong></summary>
 
 | Symptom | Check |
 | --- | --- |
@@ -168,12 +165,9 @@ A **Prerequisites installed** result covers the worker. ClickOnce and Enet have 
 
 Do not remove ClickOnce caches or unrelated applications as a generic repair step. Review the specific error first. If Enet fails after the prerequisites pass, include its ClickOnce details when contacting your Enet supplier.
 
-</details>
 
 ## Build and Development
 
-<details>
-<summary><strong>Rebuild and update the executable</strong></summary>
 
 Build on Windows with Windows PowerShell 5.1 and the .NET Framework C# compiler:
 
@@ -196,7 +190,6 @@ When modifying the project:
 
 The build only compiles the executable; it does not run setup or change system configuration.
 
-</details>
 
 ## Project Structure
 
